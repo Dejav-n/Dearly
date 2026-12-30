@@ -1,39 +1,100 @@
 # Dearly
 
-Dearly is a place to create personal digital letters and share them through short links.
+Dearly is an experimental digital-letter website and a hands-on learning project. It explores how a real-world website is built, deployed, and connected to a backend while giving people a more personal way to share thoughtful words.
 
-## Routes
+Create a letter, choose a design, add a handwritten signature, and share it with a link. The recipient can open the envelope and read the letter without creating an account.
 
-- `/create` — write a letter, choose a template, and preview it.
-- `/l/:letterId` — open a shared letter. The recipient page contains only the envelope and letter experience.
+> **Project status:** Dearly is a learning project, not a fully hardened production service. Please do not use it to store highly sensitive information.
 
-The root path redirects to `/create`. Letter content is not encoded in the share URL.
+## What you can do
 
-## Configure letter sharing
+- Choose from occasion- and feeling-based letter templates.
+- Write a letter across multiple pages, with up to 500 characters per page.
+- Add recipient and sender names, and draw a handwritten signature.
+- Preview the letter and envelope before sharing.
+- Create a short link for the recipient to open the letter.
+- Read the letter in a recipient-focused view with page navigation and a small celebration.
 
-Letter persistence uses Supabase through Vercel serverless functions. The Supabase service-role key is read only by server code; it must never use a `VITE_` prefix or be placed in browser code.
+## How it works
 
-1. In Supabase, run [`supabase/migrations/20261225130000_create_letters.sql`](./supabase/migrations/20261225130000_create_letters.sql), then [`supabase/migrations/20261225140000_add_letter_pages.sql`](./supabase/migrations/20261225140000_add_letter_pages.sql) in the SQL Editor.
-2. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from `.env.example` in Vercel's server environment. For local Vercel development, put these values in `.env.local` (already ignored by Git).
-3. Run `npx vercel dev` to exercise the API routes locally. `npm run dev` starts Vite only and does not provide the Vercel API functions.
+- `/` and `/create` open the letter creator.
+- `/l/:letterId` opens a shared letter.
+- Letter content is stored by the API and is not included in the share URL.
+- In the local Vite preview, letters are held in memory and disappear when the dev server stops.
+- With the Vercel API configured, letters are stored in Supabase.
 
-`npm run dev` includes a development-only in-memory API so you can preview the create/open flow without Supabase. Its links work only while that local dev server is running, are not stored in a database, and are not shareable across devices. `npx vercel dev` exercises the Vercel API routes; without the migration and server environment variables it returns an explicit configuration error instead of pretending a letter was saved.
+## Built with
 
-Letter IDs are generated server-side from 9 cryptographically random bytes (72 bits of entropy), checked before insert, and protected by a database primary key to handle concurrent collisions. Row Level Security is enabled with no browser-role policies; only server functions use the service-role key.
+- React
+- Vite
+- Vercel serverless functions
+- Supabase REST API and PostgreSQL
 
-Handwritten signatures are exported as transparent PNG data URLs and stored in the `signature_image` text column alongside the letter data. This works without introducing a storage dependency, but large signatures increase database row size and are not currently optimized by Supabase Storage or CDN delivery.
+## Run locally
 
-Each letter page accepts up to 500 characters. Writers can add as many pages as needed; the closing and signature appear after the final page. The development API and hosting/database services still impose practical request-size limits, so this is not unlimited storage.
-
-Password-protected access and password hashing/verification are not implemented yet. Do not treat shared letters as private; anyone with a public share link can read the letter.
-
-The public creation endpoint does not yet include abuse/rate limiting; add an appropriate limit before opening the deployed service to unrestricted traffic.
-
-## Development
+### Quick UI preview
 
 ```sh
 npm install
 npm run dev
 ```
 
-`npm run build` creates the production frontend bundle, and `npm run lint` checks the source.
+This starts the Vite app with a development-only, in-memory letters API. It is useful for trying the create-and-open flow, but preview links only work on that running local server. They are not saved to Supabase or shareable with other devices.
+
+### Run the Vercel API locally
+
+To test persistent letter sharing, configure Supabase and use Vercel's local development server:
+
+1. Copy the example environment variables into `.env.local` and fill in your own Supabase project values:
+
+   ```sh
+   cp .env.example .env.local
+   ```
+
+2. Apply the database migrations in order, as described in [Database setup](#database-setup).
+3. Run:
+
+   ```sh
+   npx vercel dev
+   ```
+
+`npm run dev` starts Vite only; it does not run the Vercel serverless functions. The Vercel API reports a configuration error if its server environment variables or database setup are missing.
+
+## Database setup
+
+Run these SQL migrations in order in the Supabase SQL Editor:
+
+1. [`20261225130000_create_letters.sql`](./supabase/migrations/20261225130000_create_letters.sql)
+2. [`20261225131500_add_signature_image.sql`](./supabase/migrations/20261225131500_add_signature_image.sql)
+3. [`20261225140000_add_letter_pages.sql`](./supabase/migrations/20261225140000_add_letter_pages.sql)
+
+The API expects these server-side environment variables:
+
+```text
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-server-only-key
+```
+
+For deployment, set them in the Vercel project's server environment. Never add the service-role key to browser code, give it a `VITE_` prefix, or commit a real key to Git. `.env.local` is ignored by Git; `.env.example` contains placeholders only.
+
+## Privacy and current limitations
+
+- Shared letters are accessible to anyone who has the share link. There is no password protection or recipient authentication yet; do not treat a link as a private or secure inbox.
+- The public letter-creation endpoint does not currently have abuse protection or rate limiting. This project is not ready for unrestricted public traffic.
+- Letter data does not currently have an automatic expiration or self-service delete flow.
+- Handwritten signatures are stored as PNG data URLs in the database row. Large signatures increase database and request sizes; they are not currently served through object storage or a CDN.
+- Each page is limited to 500 characters. Hosting and database request-size limits also apply, so the number of pages is practically limited.
+- Supabase Row Level Security is enabled without browser-role access policies. The Vercel API uses the service-role key on the server to access letter records.
+
+## Useful commands
+
+```sh
+npm run dev     # Start the Vite development preview
+npm run build   # Build the production frontend
+npm run lint    # Run ESLint
+npm run preview # Preview the production build locally
+```
+
+## Learning goals
+
+Dearly is also a place to learn by building: React UI and state, API routes, database migrations, environment variables, deployment, and the trade-offs involved in sharing user-created content.
