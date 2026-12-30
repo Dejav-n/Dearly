@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/create", "destination": "/index.html" },
+    { "source": "/l/:letterId", "destination": "/index.html" }
+  ]
+}

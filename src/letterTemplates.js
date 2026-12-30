@@ -1,0 +1,208 @@
+const letterTemplates = [
+  {
+    id: 'birthday',
+    name: 'Birthday',
+    icon: '🎂',
+    eyebrow: 'A little birthday magic',
+    title: 'Make their day feel extra special.',
+    message:
+      'Hope your day is full of all the little things that make you happiest. You deserve every bit of joy coming your way.',
+    colors: ['#f5c5b7', '#e58d83', '#f8e4d8'],
+    stamp: 'HAPPY\nDAY',
+    decorations: ['🎈', '✨'],
+    celebration: {
+      title: 'Make a wish!',
+      message: 'Here’s to a day full of laughter, cake, and everything that makes you happiest.',
+      motifs: ['🎂', '🎈', '✨'],
+    },
+  },
+  {
+    id: 'thank-you',
+    name: 'Thank you',
+    icon: '💌',
+    eyebrow: 'A note from the heart',
+    title: 'Some things are worth saying.',
+    message:
+      'Just a little note to say how much I appreciate you. Your kindness means more than you know.',
+    colors: ['#c5d4bd', '#799378', '#e6ebdf'],
+    stamp: 'WITH\nTHANKS',
+    decorations: ['💌', '✿'],
+    celebration: {
+      title: 'A little note of thanks',
+      message: 'Your kindness stays with people. I hope you feel some of that goodness coming back to you.',
+      motifs: ['💌', '💚', '✦'],
+    },
+  },
+  {
+    id: 'love',
+    name: 'Just because',
+    icon: '💗',
+    eyebrow: 'A little love note',
+    title: 'Send a little love, just because.',
+    message:
+      'In case you needed a reminder today: you make ordinary moments feel a little more like magic. I’m so glad you’re in my life.',
+    colors: ['#f4c7d4', '#d9829d', '#f8e4e9'],
+    stamp: 'FOR\nYOU',
+    decorations: ['♡', '🌸'],
+    celebration: {
+      title: 'Just because',
+      message: 'A little love, with no special occasion needed.',
+      motifs: ['💗', '♡', '🌸'],
+    },
+  },
+  {
+    id: 'celebrate',
+    name: 'Congrats',
+    icon: '✨',
+    eyebrow: 'A reason to celebrate',
+    title: 'Big things deserve a little fanfare.',
+    message:
+      'You worked so hard for this, and I hope you take a moment to feel proud. Here’s to everything wonderful that comes next!',
+    colors: ['#e9d7a8', '#c4a34b', '#f5edd6'],
+    stamp: 'YOU DID\nIT!',
+    decorations: ['✦', '🎉'],
+    celebration: {
+      title: 'You did it!',
+      message: 'Take a moment to feel proud. This is worth celebrating.',
+      motifs: ['🏆', '🎉', '✨'],
+    },
+  },
+  {
+    id: 'christmas',
+    name: 'Merry Christmas',
+    icon: '🎄',
+    eyebrow: 'A little Christmas warmth',
+    title: 'Make the season feel a little closer.',
+    message:
+      'Wishing you a Christmas full of cozy moments, familiar laughter, and all the people who make a place feel like home. Sending you so much love.',
+    colors: ['#d7e3d3', '#789176', '#edf2e8'],
+    stamp: 'MERRY\n& BRIGHT',
+    decorations: ['❄', '🎄'],
+    celebration: {
+      title: 'Merry Christmas',
+      message: 'A little Christmas magic is on its way.',
+      motifs: ['🎄', '🎁', '✨'],
+    },
+  },
+  {
+    id: 'new-year',
+    name: 'Happy New Year',
+    icon: '🎆',
+    eyebrow: 'Here’s to a fresh beginning',
+    title: 'A fresh start deserves a little sparkle.',
+    message:
+      'Here’s to new beginnings, unexpected joy, and more moments together in the year ahead. I hope the coming year is kind to you.',
+    colors: ['#ead9aa', '#bb9848', '#f6efd9'],
+    stamp: 'CHEERS\nTO YOU',
+    decorations: ['✧', '🎆'],
+    celebration: {
+      title: 'Happy New Year',
+      message: 'Here’s to new beginnings, unexpected joy, and a bright year ahead.',
+      motifs: ['🎆', '✨', '🥂'],
+    },
+  },
+  {
+    id: 'share-feeling',
+    name: 'Share a feeling',
+    icon: '❤️',
+    eyebrow: 'Something I’ve wanted to tell you',
+    title: 'Say the words you’ve been holding.',
+    message:
+      'There’s something I’ve been wanting to say, and writing it feels easier than finding the perfect moment: you matter to me. I’m grateful for who you are, for the way you make me feel, and for all the little things I might not say out loud. I just wanted you to know.',
+    colors: ['#ead3dc', '#bc8194', '#f5e9ec'],
+    stamp: 'FROM\nMY HEART',
+    decorations: ['♥', '✎'],
+    celebration: {
+      title: 'You said what mattered',
+      message: 'Some words are hard to say out loud. Thank you for sharing what was in your heart.',
+      motifs: ['💬', '❤️', '✦'],
+    },
+  },
+  {
+    id: 'get-well',
+    name: 'Get well soon',
+    icon: '🌷',
+    eyebrow: 'A little wish for brighter days',
+    title: 'Send a little sunshine their way.',
+    message:
+      'Just a little reminder that I’m thinking of you and hoping each day brings a bit more comfort. Take all the time you need—sending a gentle hug.',
+    colors: ['#d7e6d5', '#83a182', '#edf3e9'],
+    stamp: 'FEEL\nBETTER',
+    decorations: ['🌷', '☀'],
+    celebration: {
+      title: 'A little brighter',
+      message: 'Wishing you gentle days, good rest, and a little more sunshine each morning.',
+      motifs: ['🌷', '☀️', '🦋'],
+    },
+  },
+  {
+    id: 'here-for-you',
+    name: "I'm here for you",
+    icon: '🫂',
+    eyebrow: 'You don’t have to do this alone',
+    title: 'Be there, even from a distance.',
+    message:
+      'You don’t have to explain or have the right words. I’m here to listen, sit quietly, help out, or just be with you—whatever feels right. No pressure, ever.',
+    colors: ['#d4e0e5', '#829ca7', '#edf2f2'],
+    stamp: 'HERE\nFOR YOU',
+    decorations: ['🫂', '♡'],
+    celebration: {
+      title: 'You’re not alone',
+      message: 'A reminder that someone is here for you, one moment at a time.',
+      motifs: ['🫂', '🤍', '✨'],
+    },
+  },
+  {
+    id: 'apology',
+    name: 'Apology',
+    icon: '🌹',
+    eyebrow: 'A note with care and honesty',
+    title: 'Find the words to make things right.',
+    message:
+      'I’m sorry for how I made you feel. I’ve been thinking about it, and I understand that my words and actions mattered. I care about you, and I want to listen and do better.',
+    colors: ['#ead2cf', '#bd827c', '#f4e8e4'],
+    stamp: 'WITH\nCARE',
+    decorations: ['🌹', '🕊'],
+    celebration: {
+      title: 'A step toward healing',
+      message: 'Honesty and care can open the door to understanding.',
+      motifs: ['🌹', '🕊️', '♡'],
+    },
+  },
+  {
+    id: 'miss-you',
+    name: 'Miss you',
+    icon: '💐',
+    eyebrow: 'A little reminder from afar',
+    title: 'Let them know they’re on your mind.',
+    message:
+      'I miss our little moments—the talks, the laughs, and simply having you around. Until we’re together again, just know you’ve been on my mind.',
+    colors: ['#e4d7e7', '#a88dad', '#f2ecf2'],
+    stamp: 'MISS\nYOU',
+    decorations: ['💐', '✧'],
+    celebration: {
+      title: 'Sending love across the miles',
+      message: 'Until the next hello, know that you’re being thought of and missed.',
+      motifs: ['💐', '💌', '✨'],
+    },
+  },
+  {
+    id: 'good-night',
+    name: 'Good night',
+    icon: '🌙',
+    eyebrow: 'A softer end to the day',
+    title: 'Leave them with a softer goodnight.',
+    message:
+      'Let the day go; you’ve done enough. I hope you rest easy, dream sweetly, and wake up feeling a little lighter. Good night—you’re cared for.',
+    colors: ['#d6d6e8', '#8886ad', '#eeedf5'],
+    stamp: 'SWEET\nDREAMS',
+    decorations: ['☾', '✧'],
+    celebration: {
+      title: 'Rest easy',
+      message: 'Let the day settle. You are cared for, and tomorrow can wait.',
+      motifs: ['🌙', '⭐', '☁️'],
+    },
+  },
+]
+
+export default letterTemplates

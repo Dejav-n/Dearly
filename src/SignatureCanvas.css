@@ -1,0 +1,151 @@
+.signature-canvas {
+  margin: 17px 0 0 36px;
+}
+
+.signature-canvas-heading {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #655b55;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.signature-optional {
+  margin-left: 5px;
+  color: #a59a93;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.signature-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.signature-ink-options {
+  display: flex;
+  gap: 5px;
+  margin-right: 3px;
+}
+
+.signature-ink {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 2px solid #fffdf9;
+  border-radius: 50%;
+  background: var(--ink-color);
+  box-shadow: 0 0 0 1px #e1d7cf;
+  cursor: pointer;
+}
+
+.signature-ink.selected {
+  box-shadow: 0 0 0 2px #c89182;
+}
+
+.signature-action {
+  min-height: 26px;
+  padding: 0 7px;
+  border: 1px solid #e5dcd5;
+  border-radius: 3px;
+  background: #fffdf9;
+  color: #685b55;
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.signature-action:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.signature-drawing-area {
+  position: relative;
+  height: 112px;
+  margin-top: 7px;
+  border: 1px solid #e8e0db;
+  border-radius: 3px;
+  background:
+    linear-gradient(#fffdf9, #fffdf9),
+    repeating-linear-gradient(0deg, transparent 0 27px, #d9cdc224 28px 29px);
+  overflow: hidden;
+}
+
+.signature-drawing {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.signature-guide {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  color: #c7bdb5;
+  font: italic 13px var(--serif);
+  pointer-events: none;
+}
+
+.signature-preview {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+  padding: 6px 9px;
+  border: 1px solid #eee5df;
+  border-radius: 3px;
+  background: #fffaf5;
+}
+
+.signature-preview span {
+  color: #a59a93;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signature-preview img {
+  width: 152px;
+  max-width: 65%;
+  height: 52px;
+  object-fit: contain;
+  object-position: right center;
+}
+
+@media (max-width: 480px) {
+  .signature-canvas {
+    margin-left: 0;
+  }
+
+  .signature-canvas-heading {
+    align-items: flex-start;
+  }
+
+  .signature-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .signature-drawing-area {
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-drawing {
+    scroll-behavior: auto;
+  }
+}
